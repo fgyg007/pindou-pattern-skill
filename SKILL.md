@@ -123,9 +123,11 @@ a legend, often watermarked).
    python scripts/build_tool.py grid52.json --out 拼豆工具.html
    ```
 
-4. **Report the generated file paths** for the PDF and HTML tool, and give the materials list
-   printed by the scripts. Remind the user to **print the PDF at 100% / actual size** and check
-   the calibration line, then lay the board on top.
+4. **Return the generated PDF and HTML tool** using the current environment's file-sharing
+   mechanism. In Codex, report the generated file paths; in Claude Code, present the files if the
+   environment supports it. Also give the materials list printed by the scripts. Remind the user
+   to **print the PDF at 100% / actual size** and check the calibration line, then lay the board
+   on top.
 
 ## Tips & troubleshooting
 

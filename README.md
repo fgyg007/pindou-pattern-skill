@@ -1,6 +1,6 @@
 # 拼豆图纸生成器 / Perler-Bead Pattern Maker
 
-一个 **Codex Skill**：把一张**图片**或一张**现成图纸**，变成干净可用的拼豆图纸，并自动产出三样东西——
+一个 **Claude Code / Codex 通用 Skill**：把一张**图片**或一张**现成图纸**，变成干净可用的拼豆图纸，并自动产出三样东西——
 
 - 🧩 **可编辑的网页工具**（像素网格，能在浏览器里改色、微调）
 - 🖨️ **1:1 可打印 PDF**（按 100% 打印后，正好对得上你手里的拼豆板）
@@ -14,22 +14,36 @@
 
 ## 一、安装
 
-> 前提：你已经装好 Codex。
+> 前提：你已经装好 Claude Code 或 Codex。
 
-把仓库直接克隆到 Codex 的用户级 skills 目录即可：
+### Claude Code
+
+```bash
+git clone https://github.com/fgyg007/pindou-pattern-skill.git ~/.claude/skills/pindou-pattern
+```
+
+然后重启 Claude Code（或开个新会话），让它加载这个新 skill。
+
+### Codex
 
 ```bash
 git clone https://github.com/fgyg007/pindou-pattern-skill.git ~/.codex/skills/pindou-pattern
 ```
 
-> 注意：克隆目标目录必须叫 `pindou-pattern`（要和 skill 名一致），仓库名带不带 `-skill` 都不影响。
-
 然后重启 Codex（或开个新会话），让它加载这个新 skill。
+
+> 注意：克隆目标目录必须叫 `pindou-pattern`（要和 skill 名一致），仓库名带不带 `-skill` 都不影响。
 
 装完装一下脚本依赖（只需要两个包）：
 
 ```bash
 pip install -r ~/.codex/skills/pindou-pattern/requirements.txt
+```
+
+如果你装在 Claude Code 目录：
+
+```bash
+pip install -r ~/.claude/skills/pindou-pattern/requirements.txt
 ```
 
 > 想让 PDF 上显示中文颜色名，系统里最好有 Noto Sans CJK 字体；没有也不影响，色号和数量照样打印。
@@ -38,16 +52,16 @@ pip install -r ~/.codex/skills/pindou-pattern/requirements.txt
 
 ## 二、怎么用
 
-装好后，**直接用大白话跟 Codex 说就行**，它会自动调用这个 skill。例如：
+装好后，**直接用大白话说就行**，Claude Code / Codex 会自动调用这个 skill。例如：
 
 - 「把这张图做成拼豆图纸」（然后把图片发给它）
 - 「这张图纸帮我清理一下，重新生成干净的版本」
 - 「我要一张 52×52 的图纸，能 1:1 打印贴着板子拼」
 - 「算一下这个图案每种颜色要多少颗豆」
 
-也可以显式调用：`$pindou-pattern`。
+也可以显式调用：Codex 用 `$pindou-pattern`；Claude Code 里如果你习惯 slash-command 风格，可以说 `/pindou-pattern`。
 
-Codex 会**先看图、设参数、生成预览，再根据效果反复调整**，最后把网页工具、PDF 和用料清单一起给你。
+Claude Code / Codex 会**先看图、设参数、生成预览，再根据效果反复调整**，最后把网页工具、PDF 和用料清单一起给你。
 
 ### 什么图效果好？
 
@@ -70,7 +84,7 @@ Codex 会**先看图、设参数、生成预览，再根据效果反复调整**�
 
 ## 四、手动跑脚本（可选）
 
-平时让 Codex 自动跑就行。想自己跑也可以，在 skill 目录里执行：
+平时让 Claude Code / Codex 自动跑就行。想自己跑也可以，在 skill 目录里执行：
 
 ```bash
 # 图片 → 图纸（先出预览，再迭代）
