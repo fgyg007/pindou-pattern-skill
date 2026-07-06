@@ -2,7 +2,7 @@
 """Convert an arbitrary IMAGE into a clean bead grid.
 
 This is the hard, judgement-driven path. The defaults auto-detect the subject,
-but YOU (Claude) should look at the image first and pass parameters, then VIEW
+but the agent should look at the image first and pass parameters, then view
 the preview and re-run with adjustments until it looks right. See SKILL.md.
 
 Pipeline: subject-crop (largest dark components) -> outline-preserving downsample

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pindou Pattern"
+  short_description: "Make printable perler bead patterns"
+  default_prompt: "Use $pindou-pattern to turn this image into a printable 1:1 bead pattern with an editable HTML tool."

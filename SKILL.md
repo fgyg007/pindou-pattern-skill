@@ -67,7 +67,7 @@ Use when the user gives a photo/illustration/sticker to convert.
    judged); `--outline 0.26` for a thicker black outline, higher (e.g. `0.40`) or `--no-strengthen`
    for a softer block look.
 
-3. **VIEW `prev.png`.** Judge it like a human: Is the subject framed well? Are outlines continuous?
+3. **View `prev.png`** with the available image-inspection tool. Judge it like a human: Is the subject framed well? Are outlines continuous?
    Colours right? Stray specks? Re-run with adjusted `--crop` / `--outline` / `--bg` until it reads
    cleanly. This loop is the whole point — expect 1–3 passes.
 
@@ -95,7 +95,7 @@ a legend, often watermarked).
    (no bead). Critical detail handled for you: cells are sampled on an **edge ring**, avoiding the
    centre code text.
 
-3. **VIEW `prev.png`** and compare to the sheet. If it's shifted or shows a stray border strip,
+3. **View `prev.png`** and compare to the sheet. If it's shifted or shows a stray border strip,
    your `--bounds`/size are slightly off — re-read the axes and rerun. A correct parse reproduces
    the picture and its colour counts closely.
 
@@ -123,9 +123,9 @@ a legend, often watermarked).
    python scripts/build_tool.py grid52.json --out 拼豆工具.html
    ```
 
-4. **Present both files** with `present_files`, and give the materials list (printed by the
-   scripts). Remind the user to **print the PDF at 100% / actual size** and check the calibration
-   line, then lay the board on top.
+4. **Report the generated file paths** for the PDF and HTML tool, and give the materials list
+   printed by the scripts. Remind the user to **print the PDF at 100% / actual size** and check
+   the calibration line, then lay the board on top.
 
 ## Tips & troubleshooting
 
@@ -139,6 +139,6 @@ a legend, often watermarked).
   the actual colours, which is what you want for fidelity.
 - More palette/values and rationale: see `references/workflow.md`.
 
-The in-browser "上传图片" button in the tool runs a lightweight version of Path A as a convenience,
+The in-browser "上传图片" button in the generated tool runs a lightweight version of Path A as a convenience,
 but it can't apply your visual judgement — for anything beyond a clean single subject, do the
 conversion here (vision + code) rather than relying on that button.
