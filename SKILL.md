@@ -1,34 +1,12 @@
 ---
 name: pindou-pattern
-description: >
-  Make perler-bead / fuse-bead / Hama-bead patterns (拼豆/拼豆图纸/咕卡像素图) that print
-  1:1 to match a physical pegboard, and turn images or existing pattern sheets into clean,
-  editable bead charts. Use this whenever the user wants to convert a picture into a 拼豆/perler
-  pattern, clean up or resize an existing pattern sheet, generate a printable bead chart that
-  lines up with their board, count how many beads of each colour are needed, or get an editable
-  pixel-grid tool for beads — even if they just paste an image and say "make this into 拼豆" or
-  mention pegboard sizes, bead counts, or printing a pattern to scale. Prefer this skill over
-  ad-hoc pixelation; the value is vision-guided conversion plus mm-accurate output.
+description: "Convert images or pattern sheets into editable 拼豆/perler bead charts with bead counts and printable 1:1 pegboard sizing. Use for bead-pattern creation, cleanup, resizing, or printing."
 ---
 
 # 拼豆 / Perler-Bead Pattern Maker
 
-Turn an **image** or an **existing pattern sheet** into a clean bead chart, then deliver an
-**editable HTML tool** + a **1:1 printable PDF** + a **materials list**. The defining feature is
-physical accuracy: when the PDF is printed at 100%, every cell centre sits one bead-pitch apart,
-so the user can lay their real board on top and bead it directly.
-
-## The core principle (read this first)
-
-Turning a picture into a good low-resolution bead chart is a **judgement** task, not a fixed
-algorithm. The scripts here are precise tools; **you** are the eyes. The workflow is always:
-**look → set parameters → run → VIEW the preview → adjust → repeat.** Never hand the user a
-raw auto-conversion without looking at the rendered preview yourself and iterating at least once.
-
-Be honest about the ceiling: a **single clear subject** (cartoon, sticker, emoji, logo, pixel
-art) converts beautifully. A **busy photo or multi-subject scene** cannot be made clean at
-52×52 — that's a resolution limit no method escapes. Say so, and offer to focus on one subject
-or go larger.
+按请求交付图纸、材料清单或可编辑工具。未指定时，完整制图默认包含三项。只问尺寸或统计时直接回答。
+生成图纸需检查预览、图案完整性、颜色统计与打印中心距，按实际问题调整。不要改变用户指定的底板参数。
 
 ## Board physics
 
@@ -36,7 +14,7 @@ or go larger.
 (`140 ÷ 51`). The board pitch is a property of the *board*, independent of how many cells the
 design uses. Default to a 52×52 board; place smaller designs centred inside it.
 
-The #1 reason a printed chart "doesn't match the board" is **print scaling**, not the grid. The
+Check board dots, span, grid and print scaling. The
 PDF always carries a 100mm calibration line — tell the user to print at **100% / actual size**
 (not "fit to page") and measure that line.
 
@@ -69,7 +47,7 @@ Use when the user gives a photo/illustration/sticker to convert.
 
 3. **View `prev.png`** with the available image-inspection tool. Judge it like a human: Is the subject framed well? Are outlines continuous?
    Colours right? Stray specks? Re-run with adjusted `--crop` / `--outline` / `--bg` until it reads
-   cleanly. This loop is the whole point — expect 1–3 passes.
+   cleanly. Stop when the preview meets the requested criteria.
 
 4. When happy, **finalize** (place into the board, build deliverables): see "Deliverables" below.
    The output of step 2 is already 52×52 if `--cells 52`, so it can go straight to PDF/tool. If you
@@ -103,9 +81,11 @@ a legend, often watermarked).
 
 ---
 
-## Deliverables (both paths)
+## Deliverables by request
 
-1. **Place into the board if needed.** If the grid isn't 52×52, centre it:
+Use only the requested outputs. The following commands illustrate the default board. Preserve other requested dimensions and pitch.
+
+1. **Place into the board if needed.** For a smaller design on the default 52×52 board, centre it:
    ```python
    import json, sys; sys.path.insert(0,"scripts"); from pindou_lib import place_centered, save_grid
    save_grid(place_centered(json.load(open("grid.json")), 52), "grid52.json")
@@ -123,11 +103,7 @@ a legend, often watermarked).
    python scripts/build_tool.py grid52.json --out 拼豆工具.html
    ```
 
-4. **Return the generated PDF and HTML tool** using the current environment's file-sharing
-   mechanism. In Codex, report the generated file paths; in Claude Code, present the files if the
-   environment supports it. Also give the materials list printed by the scripts. Remind the user
-   to **print the PDF at 100% / actual size** and check the calibration line, then lay the board
-   on top.
+4. Report only generated outputs. For PDF printing use 100% actual size and check the calibration line.
 
 ## Tips & troubleshooting
 

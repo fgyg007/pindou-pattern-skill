@@ -21,6 +21,8 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from pindou_lib import hex2rgb, pitch_mm, name_for
 
 FONT_CANDIDATES = [
+    "/System/Library/Fonts/STHeiti Light.ttc",
+    "C:/Windows/Fonts/msyh.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
     "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
